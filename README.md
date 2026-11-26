@@ -13,6 +13,15 @@ Race classical poetry, proverbs and short facts. Beat your own best. Find the ke
 <img src="docs/screens/progress-heatmap.png" width="230" alt="Mistake heat map on the Arabic keyboard">
 </p>
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/ser3a/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="ser3a desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="ser3a mobile view" width="200">
+</p>
+
 ## Why
 
 Most typing trainers are English-first and hand you random words. Ser3a is built around Arabic: real verses and sayings, the Arabic keyboard layout, and Arabic letters that people actually mix up. It runs entirely in your browser.
