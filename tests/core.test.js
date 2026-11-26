@@ -112,3 +112,13 @@ test('lessons cover the whole Arabic keyboard', () => {
   const letters = new Set([].concat(...C.LESSONS.ar));
   C.KB.ar.flat().filter(k => k.length === 1).forEach(k => assert.ok(letters.has(k), k));
 });
+
+test('validateImport drops absurd speeds, accuracy over 100 and bad timestamps', () => {
+  const C = require('../js/core.js');
+  const v = C.validateImport({ runs: [
+    { t: 1700000000000, wpm: 40, acc: 95, lang: 'ar' },
+    { t: 1700000000001, wpm: 99999, acc: 95, lang: 'ar' },
+    { t: 1700000000002, wpm: 40, acc: 250, lang: 'en' },
+    { t: -5, wpm: 40, acc: 90, lang: 'en' }] });
+  assert.equal(v.runs.length, 1);
+});

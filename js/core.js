@@ -191,7 +191,7 @@
   function validateImport(obj) {
     if (!obj || typeof obj !== 'object' || !Array.isArray(obj.runs)) return null;
     var runs = obj.runs.filter(function (r) {
-      return r && isFinite(r.t) && isFinite(r.wpm) && isFinite(r.acc) && (r.lang === 'ar' || r.lang === 'en');
+      return r && isFinite(r.t) && isFinite(r.wpm) && isFinite(r.acc) && r.wpm >= 0 && r.wpm <= 500 && r.acc >= 0 && r.acc <= 100 && r.t > 0 && (r.lang === 'ar' || r.lang === 'en');
     }).map(function (r) {
       return { t: +r.t, wpm: +r.wpm, acc: +r.acc, chars: +r.chars || 0, sec: +r.sec || 0, mode: String(r.mode || 'passage').slice(0, 20), lang: r.lang };
     }).slice(-500);
