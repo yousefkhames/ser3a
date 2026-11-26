@@ -1,0 +1,8 @@
+{
+  "name": "ser3a",
+  "version": "1.0.0",
+  "description": "Arabic typing speed trainer with real Arabic texts. Static, client-side.",
+  "devDependencies": { "puppeteer-core": "^24.0.0" },
+  "scripts": { "test": "node --test tests/core.test.js", "e2e": "node tests/e2e.mjs" },
+  "license": "MIT"
+}

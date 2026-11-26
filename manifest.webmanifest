@@ -1,0 +1,16 @@
+{
+  "name": "Ser3a - Arabic typing trainer",
+  "short_name": "Ser3a",
+  "description": "Arabic typing speed trainer with real Arabic texts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17120e",
+  "theme_color": "#17120e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سرعة · Ser3a</title>
+<meta name="description" content="Arabic typing speed trainer with real Arabic texts. مدرب سرعة الكتابة بنصوص عربية حقيقية.">
+<meta name="theme-color" content="#17120e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#race" aria-label="Ser3a"><img src="assets/logo.svg" alt="" width="34" height="34"><span class="brand-name">سرعة<small>Ser3a</small></span></a>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnLang" type="button" aria-label="Language">EN</button>
+    <button class="icon-btn" id="btnTheme" type="button" data-i18n-aria="theme">◐</button>
+    <button class="icon-btn" id="btnSettings" type="button" data-i18n-aria="settings">⚙</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- RACE -->
+  <section class="view" id="view-race" data-view="race">
+    <div class="hero" id="hero"></div>
+    <div class="setup" id="setup">
+      <div class="chips" role="group" id="chipLang" data-i18n-aria="textLang"></div>
+      <div class="field-label" data-i18n="mode"></div>
+      <div class="chips" role="group" id="chipMode"></div>
+      <div class="field-label" data-i18n="category"></div>
+      <div class="chips" role="group" id="chipCat"></div>
+      <button class="go" id="btnStart" type="button" data-i18n="start"></button>
+      <p class="hint" id="setupHint"></p>
+    </div>
+    <div class="arena" id="arena" hidden>
+      <div class="arena-top">
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 112" class="gauge-svg">
+            <path d="M20 100a80 80 0 0 1 160 0" class="g-bg" pathLength="100"/>
+            <path d="M20 100a80 80 0 0 1 160 0" class="g-fg" id="gFill" pathLength="100"/>
+            <line id="gNeedle" x1="100" y1="100" x2="100" y2="34" class="g-needle"/>
+            <circle cx="100" cy="100" r="6" class="g-hub"/>
+          </svg>
+          <div class="g-read"><b id="liveWpm">0</b><span data-i18n="wpm"></span></div>
+        </div>
+        <div class="stats-live">
+          <div><span data-i18n="time"></span><b id="liveTime">0:00</b></div>
+          <div><span data-i18n="accuracy"></span><b id="liveAcc">100%</b></div>
+          <div><span data-i18n="progress"></span><b id="liveProg">0%</b></div>
+        </div>
+      </div>
+      <div class="lanes" id="lanes"></div>
+      <div class="textbox" id="textbox" tabindex="-1">
+        <div class="stripes" aria-hidden="true"></div>
+        <div class="text" id="text" aria-live="off"></div>
+        <textarea id="input" class="sink" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="typing input"></textarea>
+        <div class="tap-hint" id="tapHint" data-i18n="tapToType"></div>
+      </div>
+      <div class="kb" id="kb" aria-hidden="true"></div>
+      <div class="arena-actions">
+        <button class="ghost-btn" id="btnRestart" type="button" data-i18n="restart"></button>
+        <button class="ghost-btn" id="btnQuit" type="button" data-i18n="back"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRILLS -->
+  <section class="view" id="view-drills" data-view="drills" hidden>
+    <h2 data-i18n="drillsTitle"></h2>
+    <p class="lead" data-i18n="drillsLead"></p>
+    <div class="chips" role="group" id="drillLang"></div>
+    <div class="weak-card" id="weakCard"></div>
+    <div class="lesson-list" id="lessonList"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="view-progress" data-view="progress" hidden>
+    <h2 data-i18n="progressTitle"></h2>
+    <div class="cards" id="cards"></div>
+    <div class="panel"><h3 data-i18n="chartTitle"></h3><div id="chart"></div></div>
+    <div class="panel"><h3 data-i18n="heatTitle"></h3><p class="hint" id="heatHint"></p><div class="kb heat" id="heatKb"></div><div class="weak-bars" id="weakBars"></div></div>
+    <div class="panel"><h3 data-i18n="recent"></h3><div class="table-wrap"><table id="runsTable"></table></div></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="view-library" data-view="library" hidden>
+    <h2 data-i18n="libTitle"></h2>
+    <div class="chips" role="group" id="libLang"></div>
+    <div class="lib-list" id="libList"></div>
+    <details class="panel add">
+      <summary data-i18n="addText"></summary>
+      <form id="addForm" autocomplete="off">
+        <label><span data-i18n="addTitle"></span><input id="addTitle" maxlength="60"></label>
+        <label><span data-i18n="addBody"></span><textarea id="addBody" rows="5" maxlength="2000" required></textarea></label>
+        <div class="row"><span class="hint" id="addCount"></span><button class="go small" type="submit" data-i18n="save"></button></div>
+        <p class="hint err" id="addErr" role="alert"></p>
+      </form>
+    </details>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="main">
+  <a href="#race" data-tab="race"><i>▶</i><span data-i18n="tabRace"></span></a>
+  <a href="#drills" data-tab="drills"><i>⌨</i><span data-i18n="tabDrills"></span></a>
+  <a href="#progress" data-tab="progress"><i>▲</i><span data-i18n="tabProgress"></span></a>
+  <a href="#library" data-tab="library"><i>❝</i><span data-i18n="tabLibrary"></span></a>
+</nav>
+
+<dialog id="dlgResult" class="dlg">
+  <form method="dialog" class="dlg-body" id="resultBody"></form>
+</dialog>
+
+<dialog id="dlgSettings" class="dlg">
+  <div class="dlg-body">
+    <h3 data-i18n="settings"></h3>
+    <label class="set"><span data-i18n="theme"></span>
+      <select id="sTheme"><option value="auto" data-i18n="themeAuto"></option><option value="dark" data-i18n="themeDark"></option><option value="light" data-i18n="themeLight"></option></select></label>
+    <label class="set"><span data-i18n="lenient"></span><input type="checkbox" id="sLenient"></label>
+    <p class="hint" data-i18n="lenientHint"></p>
+    <label class="set"><span data-i18n="showKb"></span><input type="checkbox" id="sKb"></label>
+    <label class="set"><span data-i18n="ghost"></span><input type="checkbox" id="sGhost"></label>
+    <label class="set"><span data-i18n="target"></span><span class="range"><input type="range" id="sTarget" min="10" max="90" step="5"><output id="sTargetOut"></output></span></label>
+    <label class="set"><span data-i18n="sound"></span><input type="checkbox" id="sSound"></label>
+    <h4 data-i18n="data"></h4>
+    <p class="hint" data-i18n="dataHint"></p>
+    <div class="row wrap">
+      <button class="ghost-btn" id="btnExport" type="button" data-i18n="export"></button>
+      <button class="ghost-btn" id="btnImport" type="button" data-i18n="import"></button>
+      <button class="ghost-btn danger" id="btnReset" type="button" data-i18n="reset"></button>
+    </div>
+    <input type="file" id="fileImport" accept="application/json" hidden>
+    <p class="hint" id="dataMsg" role="status"></p>
+    <p class="about" data-i18n="about"></p>
+    <div class="row"><button class="go small" id="btnCloseSettings" type="button" data-i18n="close"></button></div>
+  </div>
+</dialog>
+
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+</body>
+</html>
