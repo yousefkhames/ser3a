@@ -58,7 +58,7 @@ Open `index.html` through any static server, for example `python3 -m http.server
 ```
 npm test            # 19 unit tests for the core logic (Node's built-in runner)
 npm install         # once, for the browser test (puppeteer-core, uses your Chrome)
-./run-e2e.sh        # 38 checks in a real Chrome: races, drills, library, settings, import, layout
+./run-e2e.sh        # 41 checks in a real Chrome: races, drills, library, settings, import, layout
 ```
 
 The browser test types into the live page with a real keyboard, makes deliberate mistakes, finishes races, and checks the saved data. Set `BASE_URL` to run it against the deployed site.
