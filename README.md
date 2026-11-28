@@ -87,3 +87,10 @@ The browser test types into the live page with a real keyboard, makes deliberate
 ## License
 
 MIT. See [LICENSE](LICENSE). The verses and sayings come from poets who died long ago (the latest, Abu Madi, in 1957). Copyright terms differ by country, so check before reusing them elsewhere.
+
+
+## Demo / portfolio project
+
+Static GitHub Pages site. Data stays in your browser. Sample data is fictional and results are not professional, legal, medical or financial advice.
+
+By Yousef Khames · من تطوير يوسف خميس
